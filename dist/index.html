@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#071933">
+<meta name="robots" content="noindex">
+<title>震瀚選屋｜桃園好宅，從喜歡的生活開始</title>
+<link rel="stylesheet" href="brand.css">
+<link rel="stylesheet" href="homes.css">
+<link rel="stylesheet" href="market.css">
+<link rel="stylesheet" href="partners.css">
+<script defer src="partners.js"></script>
+<script defer src="catalog.js"></script>
+<script defer src="homes.js"></script>
+<link rel="icon" href="img/jhen-han.webp" type="image/webp">
+</head>
+<body>
+<header>
+  <div class="wrap mast">
+    <a class="brand" href="./"><img class="jh-logo" src="img/jhen-han.webp" width="945" height="945" alt="震瀚廣告"><b>震瀚選屋</b></a>
+    <nav><a href="#lifestyle">生活選屋</a><a href="#list" id="latest">最近上架</a><a href="#studio">家氛改造研究室</a></nav>
+    <button id="partner-open" aria-haspopup="dialog" aria-controls="invitation">同業聯賣</button>
+    <button id="saved" aria-pressed="false"><span aria-hidden="true">♡</span> 我的收藏 <b id="number">0</b></button>
+  </div>
+</header>
+<main>
+  <div class="night-sky">
+  <section class="wrap hot" aria-label="人氣物件">
+    <div class="hotTitle">
+      <svg width="30" viewBox="0 0 32 36" fill="#e37141" aria-hidden="true"><path d="M16 34C6 34 0 25 4 15c1 4 4 4 4 4C7 10 16 9 15 1c7 3 10 10 9 15 2-1 3-3 3-5 9 13 0 23-11 23Z"/><path fill="#ffda88" d="M16 33c-8-1-8-9-4-13 0 2 1 3 2 3 3-2 4-6 4-9 8 12 5 18-2 19Z"/></svg>
+      <h1>本週人氣好屋</h1><span>模擬排行</span>
+      <span class="mascot" aria-hidden="true"><img class="host" alt="" src="img/agent.webp"></span>
+    </div>
+    <div id="rank" tabindex="0" aria-label="本週人氣前六名"></div>
+    <div id="pages" aria-label="切換人氣物件"></div>
+  </section>
+  </div>
+  <section id="lifestyle" class="wrap" aria-label="依生活需求選屋"><div id="choices"></div></section>
+  <section class="wrap" id="list">
+    <div class="topline">
+      <h2><span id="heading">最近上架</span> <small id="count" aria-live="polite"></small></h2>
+      <div class="modes" role="group" aria-label="瀏覽方式">
+        <button data-mode="grid" aria-pressed="true">並排</button>
+        <button data-mode="large" aria-pressed="false">大圖</button>
+      </div>
+    </div>
+    <div class="filters">
+      <label><select id="area" aria-label="依區域篩選"><option value="">全桃園</option></select></label>
+      <label><select id="rooms" aria-label="依房數篩選"><option value="">房數</option><option value="1">一房</option><option value="2">兩房</option><option value="3">三房</option></select></label>
+      <label><select id="channel" aria-label="依物件來源篩選"><option value="">物件來源</option><option>震瀚精選</option><option>嚴選好屋</option><option>建商直售</option></select></label>
+      <label><select id="sort" aria-label="排序"><option value="new">最新</option><option value="hot">人氣</option></select></label>
+      <button id="reset" hidden>清除條件</button>
+    </div>
+    <div id="active" hidden></div>
+    <p class="disclaimer">除睦光勻昀外均為示範戶。排行、上架時間為模擬資料。</p>
+    <div id="empty" hidden><h2>沒有符合條件的物件</h2><p></p><button id="all">看全部物件</button></div>
+    <div id="homes" data-mode="grid"></div>
+  </section>
+  <section id="studio" class="wrap">
+    <div class="reveal">
+      <img src="img/living.webp" alt="睦光勻昀客廳原況" loading="lazy">
+      <img src="img/living-design.webp" alt="同一客廳的 AI 裝潢示意" loading="lazy">
+      <span>原屋</span><span>AI 裝潢示意</span><i aria-hidden="true"></i>
+      <input type="range" value="45" aria-label="左右拖曳比較客廳原況與裝潢示意">
+    </div>
+    <div class="idea">
+      <b>家氛改造研究室</b>
+      <h2>同一間客廳，兩種模樣</h2>
+      <p>左右拉動照片，看看睦光勻昀的客廳換上木格柵和雙人沙發後，怎麼留出通往陽台的路。</p>
+      <a href="residence.html#tour">看睦光勻昀格局</a>
+      <details><summary>試算買房加裝修預算</summary>
+      <label>裝修預算 <input id="cost" type="number" inputmode="decimal" min="0" step="any" value="60"> 萬元</label>
+      <p>屋主開價 666 萬元，加上裝修共 <strong id="total">726</strong> 萬元。</p>
+      <small>裝修金額可自行調整，僅供試算，未含稅費及其他交易成本。</small></details>
+    </div>
+  </section>
+</main>
+<button id="up" hidden>回頂端</button>
+<footer class="wrap"><span>震瀚廣告有限公司</span><a href="https://jhen-han.com/">回公司官網</a></footer>
+<dialog aria-labelledby="property-name" id="preview">
+  <div class="modal-bar"><span>模擬物件・非在售房源</span><button id="close" aria-label="關閉物件">×</button></div>
+  <img id="bigger" alt="">
+  <div class="copy">
+    <p id="location"></p>
+    <h2 id="property-name"></h2>
+    <p id="features"></p>
+    <p id="description"></p>
+    <div class="controls"><button id="save-one"></button><button id="back">繼續選屋</button></div>
+  </div>
+</dialog>
+<dialog autofocus id="invitation" aria-labelledby="invite-title" aria-describedby="invite-copy">
+  <div class="invite-cover">
+    <div class="invite-logo"><img class="jh-logo" src="img/jhen-han.webp" width="945" height="945" alt="震瀚廣告"><b>震瀚選屋</b></div>
+    <button class="invite-close" aria-label="關閉聯賣邀請">
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="m5 5 14 14M5 19 19 5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"/></svg>
+    </button>
+    <div class="invite-art" aria-hidden="true">
+      <svg class="starlight" viewBox="0 0 440 230" fill="#ffda87">
+        <defs><path id="glint" d="M0-15Q1-1 12 0Q1 1 0 15Q-1 1-12 0Q-1-1 0-15Z"/></defs>
+        <use href="#glint" transform="translate(102 87) scale(.96)"/>
+        <use href="#glint" transform="translate(78 70) scale(.47)"/>
+        <use href="#glint" transform="translate(332 64) scale(1.08)"/>
+        <use href="#glint" transform="translate(356 82) scale(.6)"/>
+        <use href="#glint" transform="translate(308 32) scale(.42)"/>
+      </svg>
+      <img src="img/terrace.webp" alt="" class="snap snap-left">
+      <img src="img/study.webp" alt="" class="snap snap-right">
+      <img src="img/park.webp" alt="" class="snap snap-center">
+      <img src="img/agent.webp" alt="" class="invite-agent">
+      <span class="invite-heart"><svg viewBox="0 0 24 24" width="68%" aria-hidden="true"><path d="M12 21S2 15 2 8.5C2 2 10 1 12 7c2-6 10-5 10 1.5C22 15 12 21 12 21Z" fill="#f26154"/></svg></span>
+    </div>
+  </div>
+  <section class="invite-body" id="invite-front">
+    <h2 id="invite-title">歡迎同業<span>上架聯賣</span></h2>
+    <p class="invite-line">你有好房，我們一起找買方！</p>
+    <p id="invite-copy">提供物件照片和基本資料，震瀚幫你整理賣點、製作專屬物件頁，讓買方一眼看懂這間房的好。</p>
+    <button class="invite-primary" id="invite-talk">我有物件，洽談聯賣</button>
+    <button class="invite-link" id="invite-browse">先逛物件</button>
+  </section>
+  <section class="invite-body" id="invite-contact" hidden>
+    <h2 id="talk-title">和小琪聊聊聯賣</h2>
+    <p id="talk-copy">先告訴小琪物件在哪一區、幾房、幾坪。雙方確認刊登授權與合作方式後，再安排上架。</p>
+    <div class="invite-number">林婕琪（小琪）<b>0980-460-395</b></div>
+    <div class="invite-methods">
+      <a class="invite-primary" href="tel:0980460395">打電話給小琪</a>
+      <a class="invite-sms" href="sms:0980460395">傳簡訊洽談</a>
+    </div>
+    <button class="invite-link" id="invite-back">返回聯賣邀請</button>
+  </section>
+</dialog>
+</body>
+</html>

@@ -1,0 +1,210 @@
+@font-face {
+  font-family: "Chiron GoRound TC";
+  src: url("fonts/chiron-goround-brand.ttf") format("truetype");
+  font-weight: 900;
+  font-display: swap;
+  unicode-range: U+9707, U+701A, U+9078, U+5C4B;
+}
+
+.brand b {
+  display: inline-block;
+  white-space: nowrap;
+  color: #071933;
+  font: 900 30px/1.25 "Chiron GoRound TC", "Microsoft JhengHei", sans-serif;
+  letter-spacing: .045em;
+  transform: rotate(-2deg);
+  text-shadow: .045em .065em #efd39d;
+}
+
+@media (max-width: 840px) {
+  .brand b { font-size: clamp(20px, 6.1vw, 25px) }
+}
+
+/* The handwritten face covers Chinese copy. Numbers use the system font. */
+@font-face {
+  font-family: "Iansui";
+  src: url("fonts/iansui-body.ttf") format("truetype");
+  font-weight: 400;
+  font-display: swap;
+  unicode-range: U+3000-9FFF, U+FF01-FF60;
+}
+
+body {
+  font-family: "Iansui", "Microsoft JhengHei", "PingFang TC", system-ui, sans-serif;
+}
+
+h1, h2 {
+  font-family: inherit;
+  font-weight: 700;
+}
+
+h1, .hero h1 {
+  font-size: clamp(2.25rem, 4vw, 3.8rem);
+  letter-spacing: .025em;
+}
+
+@media (max-width: 840px) {
+  h1, .hero h1 { font-size: clamp(1.9rem, 8.8vw, 2.8rem) }
+}
+
+.description, .hint, .source, #booking p, .contact p:not(.eyebrow) {
+  font-size: 1.125rem;
+  line-height: 1.85;
+  letter-spacing: .02em;
+}
+
+.address, .place, .costs, .key dt, .legend dt, .specs dl div,
+.thumbs button, .headline span, figcaption small, footer small {
+  font-size: 1rem;
+}
+
+@media (max-width: 600px) {
+  .description, .hint, .source, #booking p, .contact p:not(.eyebrow) {
+    font-size: 1.0625rem;
+    line-height: 1.75;
+  }
+
+  .thumbs button, .headline span, .key dt, .costs, figcaption small, footer small {
+    font-size: .9375rem;
+  }
+}
+
+.offer {
+  position: absolute;
+  top: 0;
+  left: clamp(12px, 1.5vw, 24px);
+  background: #fff3d7;
+  color: #933911;
+  box-shadow: 0 3px 9px #27170430;
+  border-radius: 0 0 10px 10px;
+  text-align: center;
+  font: 700 clamp(14px, 1.2vw, 18px)/1.4 "Iansui", system-ui, sans-serif;
+  pointer-events: none;
+}
+.offer > span {
+  display: block;
+  background: #0546b0;
+  color: #fff7df;
+  letter-spacing: .09em;
+  padding: .36em .92em;
+}
+.offer strong {
+  display: block;
+  font: 700 1.35em/1.25 "Iansui", sans-serif;
+  padding: .22em .48em .28em;
+}
+.try-design {
+  position: absolute;
+  right: 14px;
+  bottom: 14px;
+  border-radius: 24px;
+  background: #fcf1d7;
+  color: #071933;
+  padding: 7px 15px;
+  box-shadow: 0 2px 8px #20140533;
+  font: 700 16px/1.5 "Iansui", sans-serif;
+  pointer-events: none;
+}
+.try-design::before { content: '✦'; margin-right: .38em; color: #984721 }
+#viewer:has(#compare:not([hidden])) #full,
+#viewer:has(#compare:not([hidden])) .canvas {
+  height: clamp(140px, 94dvh - 275px, min(62dvh, 76vw));
+}
+#viewer .canvas #full { margin: 0 }
+#compare { text-align: center; padding: 6px 10px 4px }
+#compare [role="group"] {
+  display: inline-flex;
+  border-radius: 30px;
+  border: 1px solid #829a8e;
+  padding: 3px;
+}
+#compare button {
+  font: 700 16px/1.4 "Iansui", system-ui, sans-serif;
+  color: #fffdf7;
+  background: transparent;
+  min-height: 42px;
+  border: 0;
+  border-radius: 22px;
+  padding: 6px 16px;
+}
+#compare button[aria-pressed="true"] { background: #f8dfb3; color: #071933 }
+#compare p {
+  color: #e0e9e1;
+  font: 14px/1.6 "Microsoft JhengHei", system-ui, sans-serif;
+  margin: 9px auto 0;
+}
+@media (max-width: 600px) {
+  .try-design { right: 10px; bottom: 10px; padding: 6px 12px; font-size: 15px }
+  .hero-photo .photo-label { bottom: 10px; left: 10px }
+  #compare button { padding-inline: 12px; font-size: 15px }
+  #compare { padding-inline: 0 }
+}
+
+@media (min-width: 761px) {
+  .hero h1 { font-size: min(3.4vw, 3.1rem) }
+}
+
+/* Shared JH palette for the catalogue, property and gallery. */
+:root {
+  --night: #071933;
+  --sapphire: #084dbd;
+  --champagne: #ffdb91;
+  --primary: linear-gradient(115deg,#0757cb,#063b9b);
+  --evening: linear-gradient(118deg,#071933 3%,#0b3272 68%,#0845ab);
+}
+body header {
+  background:var(--night);
+  color:white;
+  border-bottom:1px solid #89baff38;
+}
+
+header .brand b { color:#fff; text-shadow:.045em .065em #2254a5 }
+header nav,header nav a { color:#fff }
+header nav a:hover,header nav a:focus-visible { color:var(--champagne) }
+body header .book,.contact .book.light,.end .book {
+  background:var(--champagne);
+  border-color:var(--champagne);
+  color:var(--night);
+}
+body header .book:hover,.contact .book.light:hover,.end .book:hover { background:#ffedbd }
+body .book,body .spot[aria-pressed=true],body .switch [aria-pressed=true] {
+  background:var(--primary);
+  border-color:var(--sapphire);
+}
+body .book:hover { background:#073684 }
+body .outline,body .thumbs [aria-pressed=true],body .crumb a,.pin,body .eyebrow { color:var(--sapphire) }
+body .outline,body .spot { border-color:var(--sapphire) }
+body .thumbs [aria-pressed=true] img { outline-color:var(--sapphire) }
+body .end,section.contact,body .hero { background:var(--evening) }
+body .bar i,body .legend dt::before { background-color:var(--sapphire) }
+
+.offer { color:var(--night);background:var(--champagne) }
+.offer > span { background:var(--primary);color:#fff }
+.try-design { background:#ffdf98;color:var(--night) }
+.try-design::before {color:#0845a4}
+#compare button[aria-pressed=true] {background:var(--champagne);color:var(--night)}
+#compare p {color:#e0ebff}
+#compare [role=group] {border-color:#8eaedc}
+body aside,body .mobile-cta {background:white;box-shadow:0 -4px 20px #092d6110}
+
+/* The supplied square artwork includes clear space on both sides. */
+.brand .jh-logo,.invite-logo .jh-logo {
+  display:block;
+  flex:none;
+  width:var(--logo-size);
+  height:var(--logo-size);
+  margin-inline:calc(var(--logo-size) * -.16);
+  object-fit:contain;
+}
+.brand .jh-logo {--logo-size:66px}
+.invite-logo .jh-logo {--logo-size:48px}
+@media(max-width:840px){
+  .brand .jh-logo {--logo-size:54px}
+}
+@media(max-width:430px){
+  .invite-logo .jh-logo {--logo-size:40px}
+}
+@media(max-width:345px){
+  .brand .jh-logo {--logo-size:46px}
+  .invite-logo .jh-logo {--logo-size:34px}
+}

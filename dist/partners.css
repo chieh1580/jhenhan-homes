@@ -1,0 +1,152 @@
+#partner-open {
+  flex:none;
+  color:var(--champagne);
+  background:#ffdb910d;
+  border:1px solid #ffdb91aa;
+  border-radius:7px;
+  font-weight:bold;
+  padding:6px 13px;
+  min-height:36px;
+}
+#partner-open:hover {background:#ffdb91;color:var(--night)}
+#invitation {
+  width:min(460px,92vw);
+  max-height:92vh;
+  max-height:92dvh;
+  border-radius:22px;
+  background:#fffdf8;
+  box-shadow:0 24px 88px #010a2180;
+  color:var(--night);
+  text-align:center;
+  overflow:auto;
+  overscroll-behavior:contain;
+}
+#invitation::backdrop {
+  background:rgb(2 13 34 / 66%);
+  backdrop-filter:blur(3px);
+}
+.invite-cover {
+  position:relative;
+  overflow:hidden;
+  aspect-ratio:1.75;
+  background:radial-gradient(ellipse at 50% 110%,#61bbff 0%,#0e61db 47%,#062e7a 81%,#081f4d);
+}
+.invite-cover::after {
+  position:absolute;
+  content:"";
+  width:130%;
+  height:30%;
+  left:-15%;
+  bottom:-23%;
+  background:#fffdf8;
+  border-radius:50%;
+}
+.invite-logo {
+  display:flex;
+  align-items:center;
+  gap:7px;
+  position:absolute;
+  left:5%;
+  top:3%;
+  color:#fff;
+}
+
+.invite-logo b {font:900 19px/1.25 "Chiron GoRound TC",sans-serif;letter-spacing:.045em}
+.invite-close {
+  position:absolute;
+  z-index:2;
+  right:10px;
+  top:9px;
+  display:grid;
+  place-items:center;
+  width:44px;
+  height:44px;
+  background:#07193366;
+  color:white;
+  border-radius:50%;
+}
+.invite-close:hover {background:var(--night)}
+#invitation:focus {outline:none}
+#invitation :focus-visible {outline:3px solid #f3a831;outline-offset:2px}
+.invite-art {position:absolute;bottom:0;left:0;width:100%;aspect-ratio:440/230;pointer-events:none}
+.invite-art>* {position:absolute}
+.starlight {width:100%;inset:0}
+.snap {object-fit:cover;width:36%;height:51%;bottom:-1%;border-radius:9px;border:5px solid #fff;box-shadow:0 5px 16px #00143f60}
+.snap-left {left:7%;transform:rotate(-13deg)}
+.snap-right {right:7%;transform:rotate(13deg)}
+.snap-center {left:28%;width:44%;height:55%;border-width:6px}
+.invite-agent {left:32%;width:39%;bottom:44%;filter:drop-shadow(0 2px 3px #0f1b4130)}
+.invite-heart {width:10%;aspect-ratio:1;top:43%;left:68%;display:grid;place-items:center;border-radius:50%;background:white;transform:rotate(12deg);box-shadow:0 3px 12px #08163833}
+.invite-body {padding:8px 8% 13px}
+.invite-body h2 {font-size:clamp(25px,7.8vw,38px);letter-spacing:.025em;line-height:1.37}
+.invite-body h2 span {color:#074ab4;background:linear-gradient(transparent 79%,#ffdc8a 79%,#ffdc8a 96%,transparent 96%)}
+.invite-line {font-size:clamp(17px,4.7vw,21px);font-weight:700;color:#154388;margin:10px 0}
+#invite-copy,#talk-copy {font-size:17px;line-height:1.7;color:#364867;text-align:left;text-wrap:pretty;margin:12px 0 20px}
+.invite-primary,.invite-sms {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  width:100%;
+  min-height:52px;
+  border-radius:11px;
+  font-size:19px;
+  font-weight:bold;
+  background:var(--primary);
+  color:white;
+  box-shadow:0 4px 10px #0643a51f;
+}
+.invite-primary:hover {background:#063a98}
+.invite-link {min-height:44px;color:#425373;font-size:16px;margin-top:4px;padding:0 14px;text-decoration:underline;text-underline-offset:4px}
+.invite-methods {display:flex;gap:10px}
+.invite-methods a {font-size:17px}
+.invite-sms {border:1px solid var(--sapphire);color:var(--sapphire);background:white;box-shadow:none}
+.invite-number {display:flex;gap:4px;flex-wrap:wrap;justify-content:center;align-items:center;margin-bottom:19px;font-size:17px}
+.invite-number b {color:var(--sapphire);font-size:21px;white-space:nowrap}
+@media(max-width:950px){
+  .mast {gap:12px}
+  #partner-open {padding:5px 8px;font-size:15px}
+  header nav {gap:12px;font-size:15px}
+}
+@media(min-width:721px) and (max-width:850px){header nav a:first-child{display:none}}
+@media(max-width:430px){
+  .mast {gap:8px}
+  #partner-open {font-size:14px;padding:5px 7px}
+  #saved {gap:3px;font-size:14px}
+  #saved svg {width:20px}
+  .invite-body {padding:7px 7% 9px}
+  .invite-logo b {font-size:16px}
+
+  .invite-close {right:7px;top:6px;width:40px;height:40px}
+  .snap {border-width:4px}
+  #invite-copy,#talk-copy {font-size:16px;margin:9px 0 15px}
+  .invite-methods a {font-size:16px}
+  .invite-number b {font-size:18px}
+}
+@media(max-width:375px){
+  .invite-logo b {font-size:14px}
+  .invite-logo {gap:5px;left:4%}
+  #saved span {display:none}
+  #saved {font-size:13px}
+  .mast {gap:6px}
+  #partner-open {padding:4px 6px}
+}
+@media(max-width:345px){
+  .mast .brand {gap:5px}
+  .mast .brand b {font-size:18px}
+
+  #saved b {font-size:12px;min-width:18px;line-height:18px}
+  #partner-open {font-size:13px;padding:3px 4px}
+}
+@media(max-height:630px) {
+  .invite-cover {max-height:32dvh}
+  .invite-art {width:min(100%,61dvh);left:50%;transform:translateX(-50%)}
+  .invite-body h2 {font-size:min(7.7vw,30px)}
+  .invite-body {padding-block:3px 6px}
+  #invite-copy,#talk-copy {line-height:1.5;font-size:16px;margin:7px 0 11px}
+  .invite-line,.invite-number {margin:6px 0}
+  .invite-primary,.invite-sms {min-height:46px}
+}
+@media(prefers-reduced-motion:no-preference){
+  #invitation[open] {animation:inviteIn .32s ease-out}
+  @keyframes inviteIn {from {opacity:0;transform:translateY(12px) scale(.97)}to {opacity:1;transform:none}}
+}

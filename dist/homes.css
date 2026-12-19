@@ -1,0 +1,158 @@
+:root {
+  --night: #071933;
+  --ink: #14294a;
+  --faded: #51617b;
+  --paper: #fbfcff;
+  --line: #d2dcec;
+}
+* { box-sizing: border-box }
+[hidden] { display: none !important }
+body { margin: 0; color: var(--ink); background: var(--paper); line-height: 1.5 }
+a { color: inherit; text-decoration: none }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer }
+:focus-visible { outline: 3px solid #be712e; outline-offset: 3px }
+h1,h2,p { margin: 0 }
+.wrap { width: min(90%,1240px); margin-inline: auto }
+header { border-bottom: 1px solid var(--line) }
+.mast,.brand,#saved,.topline,.rooms,.modes,.toolbar,.meta,.summary,.modal-bar,.controls,footer {
+  display: flex;
+  align-items: center;
+}
+.mast { gap: 30px; min-height: 74px }
+.brand { gap: 12px; margin-right: auto }
+
+#saved { gap: 7px; font-weight: 700; min-height: 44px; color: var(--night) }
+#saved span { font: 25px/1 Arial,sans-serif }
+#saved b { font: 600 14px/23px system-ui; min-width: 23px; background: #e7eee6; border-radius: 18px }
+#saved[aria-pressed=true] { color: #ffdc91; text-decoration: underline; text-underline-offset: 6px }
+#saved[aria-pressed=true] b { background: #f8e7d7 }
+.topline { margin-top: 32px; justify-content: space-between }
+h1 { font-size: clamp(28px,2.6vw,42px); line-height: 1.25; color: var(--night) }
+h1 small { font-size: 15px; font-weight: 400; color: var(--faded); margin-left: 5px; letter-spacing: 0 }
+.modes { border: 1px solid #b4c7e5; border-radius: 7px; padding: 3px; font-size: 15px }
+.modes button { display: flex; align-items: center; gap: 7px; min-height: 34px; padding: 4px 13px; border-radius: 4px }
+.modes button::before { content: ''; width: 13px; height: 12px; background: currentColor; border-radius: 1px }
+.modes [data-mode=grid]::before { background: conic-gradient(currentColor 0 0) 0 0 / 5px 5px space }
+.modes [aria-pressed=true] { background: var(--night); color: white }
+.toolbar { position: relative; height: 88px }
+.rooms { gap: 10px }
+.rooms button { color: #123d7e; padding: 7px 20px; min-height: 40px; border: 1px solid #bfd0ea; border-radius: 24px }
+.rooms [aria-pressed=true] { background: #f7e4bd; border-color: #e9c785; color: #4f3b1b; font-weight: bold }
+.host { position: absolute; width: clamp(105px,11.2vw,144px); height: auto; right: 3.2%; bottom: 0; z-index: 1; transform: translateY(19%); pointer-events: none }
+#homes { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 34px clamp(18px,2vw,32px) }
+#homes[data-mode=large] { grid-template-columns: repeat(2,minmax(0,1fr)) }
+article { position: relative; min-width: 0; container-type: inline-size }
+.listing { display: block; width: 100%; text-align: left; border-radius: 11px }
+.picture { display: block; overflow: hidden; aspect-ratio: 1.48; border-radius: 11px; position: relative; background: #e6e3d9 }
+.picture img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .35s ease }
+.picture img[src$="living.webp"] { object-position: center 66% }
+.ribbon { position: absolute; top: 0; left: 14px; padding: 6px 13px 8px; border-radius: 0 0 7px 7px; background: var(--night); color: #fff8dc; box-shadow: 0 2px 4px #352c1826; font-size: 17px; font-weight: 700; letter-spacing: .04em }
+.heart {
+  position: absolute;
+  top: calc(67.57cqw - 52px);
+  right: 12px;
+  width: 40px;
+  height: 40px;
+  background: #fffffff7;
+  border-radius: 50%;
+  box-shadow: 0 1px 7px #17251740;
+  font: 26px/1 Arial,sans-serif;
+  display: grid;
+  place-items: center;
+  color: var(--night);
+}
+.heart[aria-pressed=true] { color: #cf3156 }
+.meta { font-size: 15px; color: var(--faded); gap: 10px; margin-top: 14px }
+.meta i { width: 3px; height: 3px; background: #ad8756; border-radius: 50% }
+.listing strong { display: block; color: var(--night); font-size: clamp(21px,1.95vw,30px); line-height: 1.4; margin-block: 4px }
+.summary { justify-content: space-between; color: #495d7d; font-size: 16px; min-height: 26px; gap: 4px }
+.demo { border: 1px solid #dad5c6; color: #71634d; font-size: 13px; border-radius: 4px; padding: 0 5px; flex-shrink: 0 }
+.note { margin-block: 40px 18px; color: #4e607a; font-size: 14px }
+footer { justify-content: space-between; border-top: 1px solid var(--line); padding: 20px 0 30px; font-size: 14px }
+#empty { padding: 50px 20px; background: #e9f2ff; border-radius: 12px; text-align: center }
+#empty p { margin: 12px 0 20px }
+#empty button,#back { background: var(--night); color: white; padding: 10px 20px; border-radius: 7px }
+dialog { width: min(540px,92vw); max-height: 91dvh; background: var(--paper); color: var(--ink); border: none; border-radius: 16px; padding: 0; overscroll-behavior: contain }
+dialog::backdrop { background: #020d23d9 }
+body:has(dialog[open]) { overflow: hidden }
+.modal-bar { justify-content: space-between; color: #775433; font-size: 15px; padding: 5px 12px 5px 21px }
+#close { width: 42px; height: 42px; font: 25px Arial; color: var(--night) }
+#bigger { width: 100%; display: block; max-height: 40dvh; object-fit: cover }
+.copy { padding: 20px 24px 25px }
+#location { color: var(--faded); font-size: 15px }
+#property-name { color: var(--night); font-size: 28px; margin: 3px 0 6px }
+#features { color: var(--night); font-size: 16px; line-height: 1.8 }
+#description { line-height: 1.75; margin: 12px 0 19px; font-size: 17px }
+.controls { gap: 10px }
+.controls button { flex: 1; min-height: 46px }
+#save-one { border: 1px solid var(--night); border-radius: 7px; color: var(--night) }
+@media (hover:hover) {
+  .listing:hover img { transform: scale(1.045) }
+  .listing:hover strong,.corporate:hover { text-decoration: underline; text-underline-offset: 5px }
+  .heart:hover { background: white; color: #cf3156 }
+}
+@media (max-width: 920px) {
+  #homes { grid-template-columns: repeat(2,minmax(0,1fr)) }
+  #homes[data-mode=large] { grid-template-columns: 1fr }
+  .toolbar { height: 76px }
+  .mast { min-height: 62px }
+  .rooms { gap: 7px }
+  .rooms button { padding: 6px 13px }
+  .topline { margin-top: 24px }
+
+  .brand { gap: 8px }
+  .modes button { padding: 3px 9px }
+}
+@media (max-width: 620px) {
+  .wrap { width: 92% }
+  .mast { gap: 5px; min-height: 58px }
+  .corporate { display: none }
+  #saved { gap: 4px; font-size: 15px }
+  #saved span { font-size: 21px }
+  .topline { margin-top: 17px }
+  h1 { font-size: clamp(20px,5.8vw,27px) }
+  h1 small { font-size: 13px; margin-left: 0 }
+  .modes { padding: 2px; font-size: 14px }
+  .modes button { min-height: 31px; padding-inline: 9px; gap: 5px }
+  .modes button::before { display: none }
+  .toolbar { height: 67px }
+  .rooms { gap: 5px }
+  .rooms button { min-height: 36px; font-size: 14px; padding: 5px clamp(7px,2.35vw,14px) }
+  .host { width: clamp(73px,23vw,105px); right: 2% }
+  #homes { gap: 23px 12px }
+  .picture { aspect-ratio: 1.16; border-radius: 9px }
+  .ribbon { font-size: 14px; left: 7px; padding: 4px 7px; letter-spacing: 0 }
+  .heart { top: calc(86.21cqw - 39px); right: 6px; width: 33px; height: 33px; font-size: 22px }
+  .meta { margin-top: 9px; font-size: 13px; gap: 5px }
+  .listing strong { font-size: clamp(16px,4.45vw,22px); margin: 4px 0; letter-spacing: -.02em }
+  .summary { font-size: 14px; min-height: 20px }
+  .demo { font-size: 12px; padding-inline: 3px }
+  [data-mode=large] .picture { aspect-ratio: 1.5 }
+  [data-mode=large] .heart { top: calc(66.67cqw - 48px); right: 10px; width: 38px; height: 38px }
+  [data-mode=large] .listing strong { font-size: 23px }
+  [data-mode=large] .summary,[data-mode=large] .meta { font-size: 16px }
+  .copy { padding: 16px 18px 20px }
+  #features { font-size: 15px }
+  .note { margin-top: 28px }
+}
+@media (max-width: 355px) {
+  .rooms { gap: 3px }
+  .rooms button { padding-inline: 6px }
+  .summary,.meta { font-size: 12px }
+  .meta { gap: 4px }
+  .listing strong { font-size: 15px }
+  .host { width: 68px }
+}
+@media (prefers-reduced-motion: reduce) { .picture img { transition: none } }
+
+@media (min-width: 921px) {
+  .toolbar:has(+ #homes[data-count="1"]) .host,
+  .toolbar:has(+ #homes[data-mode="grid"][data-count="2"]) .host { display: none }
+}
+@media (max-width: 920px) {
+  .toolbar:has(+ #homes[data-mode="grid"][data-count="1"]) .host { display: none }
+}
+@container (max-width: 175px) {
+  a.listing .summary { font-size: clamp(11px,7.9cqw,14px); letter-spacing: -.025em }
+  .summary:has(.demo) { font-size: clamp(12px,8.4cqw,14px) }
+}
